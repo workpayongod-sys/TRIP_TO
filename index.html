@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TRIP_TO Plugin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="plugin-shell">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="brand">TRIP_TO <span class="badge">FLEX BRIDGE</span></div>
+      <div class="now-playing" id="nowPlaying">Select a preset & play keys</div>
+      <div class="top-actions">
+        <button id="prevPresetBtn" title="Previous Preset">▲</button>
+        <button id="nextPresetBtn" title="Next Preset">▼</button>
+      </div>
+    </header>
+
+    <!-- MAIN 3-COLUMN WORKSPACE -->
+    <main class="workspace">
+      <!-- LEFT: FX RACK -->
+      <aside class="fx-rack">
+        <div class="panel-title">FX RACK</div>
+
+        <label class="fx-row">
+          <span>Filter Cutoff</span>
+          <input type="range" id="filterCtrl" min="200" max="12000" value="9500" />
+        </label>
+
+        <label class="fx-row">
+          <span>Delay Mix</span>
+          <input type="range" id="delayCtrl" min="0" max="0.7" step="0.01" value="0.15" />
+        </label>
+
+        <label class="fx-row">
+          <span>Reverb Tail</span>
+          <input type="range" id="reverbCtrl" min="0" max="0.8" step="0.01" value="0.2" />
+        </label>
+
+        <label class="fx-row">
+          <span>Attack</span>
+          <input type="range" id="attackCtrl" min="0.005" max="0.5" step="0.005" value="0.02" />
+        </label>
+
+        <label class="fx-row">
+          <span>Release</span>
+          <input type="range" id="releaseCtrl" min="0.05" max="1.5" step="0.01" value="0.35" />
+        </label>
+      </aside>
+
+      <!-- CENTER: VISUALIZER + TABS + SCROLLABLE BROWSER -->
+      <section class="center-panel">
+        <canvas id="visualizer"></canvas>
+
+        <!-- TABS -->
+        <nav class="tabs" id="tabs">
+          <button class="tab active" data-tab="instruments">INSTRUMENTS</button>
+          <button class="tab" data-tab="drums">DRUM &amp; PERCUSSION</button>
+          <button class="tab" data-tab="fx">EFFECTS/FX</button>
+          <button class="tab fav-tab" data-tab="favorites">★ FAVORITES</button>
+        </nav>
+
+        <!-- SEARCH -->
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search presets, tags (e.g. piano, 808, pad, riser)..." />
+        </div>
+
+        <!-- SCROLLABLE LIST -->
+        <div class="preset-list" id="presetList"></div>
+      </section>
+
+      <!-- RIGHT: MASTER -->
+      <aside class="master-rack">
+        <div class="panel-title">MASTER</div>
+
+        <label class="master-ctrl">
+          <span>Volume</span>
+          <input type="range" id="volumeCtrl" min="0" max="1" step="0.01" value="0.75" />
+        </label>
+
+        <label class="master-ctrl">
+          <span>Pan</span>
+          <input type="range" id="panCtrl" min="-1" max="1" step="0.01" value="0" />
+        </label>
+
+        <div class="meter-wrap">
+          <div class="meter"><div class="meter-fill" id="meterL"></div></div>
+          <div class="meter"><div class="meter-fill" id="meterR"></div></div>
+        </div>
+        <div class="meter-labels"><span>L</span><span>R</span></div>
+      </aside>
+    </main>
+
+    <!-- BOTTOM: PLAYABLE KEYBOARD -->
+    <footer class="keyboard-wrap">
+      <div class="keyboard" id="keyboard"></div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
